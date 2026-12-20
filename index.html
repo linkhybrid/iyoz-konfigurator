@@ -4924,6 +4924,12 @@ ori-configurator{display:block;height:100%}
 .lnk input{flex:1;min-width:0;font-size:.85rem!important}
 .lnk .btn{width:auto;padding:.7rem 1.1rem}
 .xbtn{position:absolute;right:.6rem;top:.5rem;font-size:1.6rem;line-height:1;padding:.4rem .6rem;cursor:pointer;background:none;border:0;color:inherit}
+.btn2{background:none;color:inherit;border:1px solid currentColor;margin-top:.5rem}
+.btn2[hidden]{display:none}
+.osum{margin:0 0 1rem;font-size:.85rem}
+.osum div{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0;border-bottom:1px solid color-mix(in srgb,var(--color-on-surface) 14%,transparent)}
+.osum dt{opacity:.7}.osum dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.card a.btn{text-align:center;text-decoration:none}
 .stp{display:inline-flex;width:2.25rem;height:2.25rem;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer}
 .stp:disabled{opacity:.3;cursor:default}
 </style>
@@ -4990,8 +4996,8 @@ window.__oriOverlay=function(ctx,project,toCam,length,maxH,D,w,h){
       <div role="radiogroup" aria-labelledby="ori-colour-label" class="sws"><label class="relative cursor-pointer" title="Caramel latte"><input type="radio" name="properties[Colour]" value="Caramel latte" data-hex="#B98B64" data-label="Caramel latte" class="peer sr-only" checked><span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#B98B64" aria-hidden="true"></span><span class="sr-only">Caramel latte</span></label><label class="relative cursor-pointer" title="Matte Beige"><input type="radio" name="properties[Colour]" value="Matte Beige" data-hex="#D2BFA0" data-label="Matte Beige" class="peer sr-only"><span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#D2BFA0" aria-hidden="true"></span><span class="sr-only">Matte Beige</span></label><label class="relative cursor-pointer" title="Yellow"><input type="radio" name="properties[Colour]" value="Yellow" data-hex="#E8C02F" data-label="Yellow" class="peer sr-only"><span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#E8C02F" aria-hidden="true"></span><span class="sr-only">Yellow</span></label><label class="relative cursor-pointer" title="Scarlet Red"><input type="radio" name="properties[Colour]" value="Scarlet Red" data-hex="#B3261E" data-label="Scarlet Red" class="peer sr-only"><span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#B3261E" aria-hidden="true"></span><span class="sr-only">Scarlet Red</span></label><label class="relative cursor-pointer" title="Matte Forest Green"><input type="radio" name="properties[Colour]" value="Matte Forest Green" data-hex="#35553F" data-label="Matte Forest Green" class="peer sr-only"><span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#35553F" aria-hidden="true"></span><span class="sr-only">Matte Forest Green</span></label><label class="relative cursor-pointer" title="Matte Ice Blue"><input type="radio" name="properties[Colour]" value="Matte Ice Blue" data-hex="#A9CBE0" data-label="Matte Ice Blue" class="peer sr-only"><span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#A9CBE0" aria-hidden="true"></span><span class="sr-only">Matte Ice Blue</span></label><label class="relative cursor-pointer" title="Chocolate Brown"><input type="radio" name="properties[Colour]" value="Chocolate Brown" data-hex="#6B4430" data-label="Chocolate Brown" class="peer sr-only"><span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#6B4430" aria-hidden="true"></span><span class="sr-only">Chocolate Brown</span></label><label class="relative cursor-pointer" title="Matte Dark Brown"><input type="radio" name="properties[Colour]" value="Matte Dark Brown" data-hex="#3E2A20" data-label="Matte Dark Brown" class="peer sr-only"><span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#3E2A20" aria-hidden="true"></span><span class="sr-only">Matte Dark Brown</span></label><label class="relative cursor-pointer" title="Matte Black"><input type="radio" name="properties[Colour]" value="Matte Black" data-hex="#2B2B2B" data-label="Matte Black" class="peer sr-only"><span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#2B2B2B" aria-hidden="true"></span><span class="sr-only">Matte Black</span></label><label class="relative cursor-pointer" title="Matte White"><input type="radio" name="properties[Colour]" value="Matte White" data-hex="#EDEBE6" data-label="Matte White" class="peer sr-only"><span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#EDEBE6" aria-hidden="true"></span><span class="sr-only">Matte White</span></label><label class="relative cursor-pointer" title="Silk White"><input type="radio" name="properties[Colour]" value="Silk White" data-hex="#F7F3EA" data-label="Silk White" class="peer sr-only"><span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#F7F3EA" aria-hidden="true"></span><span class="sr-only">Silk White</span></label></div>
     </div>
     <p data-summary data-template="Length __L__ mm · Depth __D__ mm · Height __H__ mm" class="sr-only"></p>
-    <p class="fine">Made to order. Up to 250 mm long. This is a test version: nothing can be ordered here.</p>
-    <div class="sharebar"><button type="button" class="btn" id="share-open">Share your stand</button></div>
+    <p class="fine">Made to order. Up to 250 mm long. Ordering sends us a request: we reply with price and delivery before anything is charged.</p>
+    <div class="sharebar"><button type="button" class="btn" id="order-open">Order this stand</button><button type="button" class="btn btn2" id="share-open">Share your stand</button><button type="button" class="btn btn2" id="print-dl" hidden>Download print file (.scad)</button></div>
     <input type="hidden" data-prop="slots" value="5"><input type="hidden" data-prop="tall" value="2"><input type="hidden" data-prop="width" value="20 mm"><input type="hidden" data-prop="length" value="190 mm"><input type="hidden" data-prop="scad" value="">
   </div>
 </div>
@@ -5004,6 +5010,17 @@ window.__oriOverlay=function(ctx,project,toCam,length,maxH,D,w,h){
   <div class="lnk"><input type="text" id="ov-link" readonly aria-label="Link to your stand"><button type="button" class="btn" id="ov-copy">Copy link</button></div>
   <p class="fine" id="ov-msg" role="status" style="min-height:1em"></p>
   <button type="button" class="btn" id="ov-share" style="margin-top:.5rem;background:none;color:inherit;border:1px solid currentColor" hidden>Share&hellip;</button>
+</div></div>
+<div class="ov" id="oo" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="oo-t">
+  <button type="button" class="xbtn" id="oo-x" aria-label="Close">&times;</button>
+  <h2 id="oo-t">Order this stand</h2>
+  <dl class="osum" id="oo-sum"></dl>
+  <label for="oo-name">Name your stand (optional)</label>
+  <input type="text" id="oo-name" maxlength="40" placeholder="e.g. Isak's stand" autocomplete="off">
+  <p class="fine">Your email app opens with the design filled in. Add where it should go and send it. We reply with price and delivery time; nothing is charged until you say yes.</p>
+  <a class="btn" id="oo-mail" href="#" style="margin-top:1rem">Email my order request</a>
+  <button type="button" class="btn btn2" id="oo-copy">Copy order details</button>
+  <p class="fine" id="oo-msg" role="status" style="min-height:1em"></p>
 </div></div>
 <script type="module">
 const THK=5,TOP_GAP=5,TALL_H=75,SHORT_H=55,DEPTH=100,DEPTH_DEFAULT=100,MAX_SLOTS=8,BOARD_WOODS=["#C49A6C","#7B5236","#D9BE94","#A86E48","#E0CDA9","#9C6B3F","#CFA77C","#B79466"],BOARD_SIZES=[[240,330],[220,300],[210,290],[200,270],[200,280],[190,260],[220,300],[200,270]];export function oriLength(slots,width){return(2*slots+2)*5+(slots+1)*5+slots*width}export function oriLengthOf(widths){const n=widths.length;return(2*n+2)*5+(n+1)*5+widths.reduce((a,w)=>a+w,0)}export function oriMaxSlots(width,maxLength){let n=8;for(;n>1&&oriLength(n,width)>maxLength;)n--;return n}const CHAMFER=1;export function ribbonProfile(widths,heights,seg=16,inset=0,foot=0){const d=inset,n=widths.length,xs=[0];for(let i=1;i<2*n+2;i++)xs[i]=xs[i-1]+5+(i%2?5:widths[i/2-1]);const straight=b=>heights[b]-(5/2+5),rIn=5/2,rOut=rIn+5,arc=(cx,cy,r,a0,a1)=>{const pts2=[];for(let s=1;s<=seg;s++){const a=a0+(a1-a0)*s/seg;pts2.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return pts2},bot=(cxb,w,d,inner)=>{const R=Math.min(w/2,15),cyb=R+5,flat=w-2*R,cl=cxb-w/2+R,cr=cxb+w/2-R,h=Math.max(1,Math.round(seg/2)),o=[],s0=flat>1e-6?0:1;if(inner){const r=R+d;for(let s=1;s<=h;s++){const a=Math.PI+Math.PI/2*s/h;o.push([cl+r*Math.cos(a),cyb+r*Math.sin(a)])}for(let s=s0;s<=h;s++){const a=1.5*Math.PI+Math.PI/2*s/h;o.push([cr+r*Math.cos(a),cyb+r*Math.sin(a)])}}else{const r=R+5-d;for(let s=1;s<=h;s++){const a=-Math.PI/2*s/h;o.push([cr+r*Math.cos(a),cyb+r*Math.sin(a)])}for(let s=s0;s<=h;s++){const a=-Math.PI/2-Math.PI/2*s/h;o.push([cl+r*Math.cos(a),cyb+r*Math.sin(a)])}}return o},pts=foot>0?[[d+foot,d],[d,d+foot]]:[[d,d]];for(let b=0;b<=n;b++){const h=straight(b),cx=xs[2*b]+5+rIn;if(pts.push([xs[2*b]+d,h],...arc(cx,h,rOut-d,Math.PI,0)),b<n){const w=widths[b],cyb=Math.min(w/2,15)+5,cxb=xs[2*b+1]+5+w/2;pts.push([xs[2*b+1]+5-d,cyb],...bot(cxb,w,d,1))}}const length=xs[2*n+1]+5;foot>0?pts.push([length-d,d+foot],[length-d-foot,d],[length-5+d+foot,d],[length-5+d,d+foot]):pts.push([length-d,d],[length-5+d,d]);for(let b=n;b>=0;b--){const h=straight(b),cx=xs[2*b]+5+rIn;if(pts.push([xs[2*b+1]+d,h],...arc(cx,h,rIn+d,0,Math.PI)),b>0){const w=widths[b-1],cyb=Math.min(w/2,15)+5,cxb=xs[2*b-1]+5+w/2;pts.push([xs[2*b]+5-d,cyb],...bot(cxb,w,d,0))}else foot>0?pts.push([5-d,d+foot],[5-d-foot,d]):pts.push([5-d,d])}const slotStarts=widths.map((_,k)=>xs[2*k+1]+5);return{pts,length,slotStarts}}export function standGeometry(widths,heights){const body=ribbonProfile(widths,heights,16,0,CHAMFER),face=ribbonProfile(widths,heights,16,CHAMFER,CHAMFER*(Math.SQRT2-1));return{body:body.pts,face:face.pts,length:body.length,slotStarts:body.slotStarts}}export function oriProfile({slots,tall,width},seg=16){const widths=Array.from({length:slots},()=>width),heights=Array.from({length:slots+1},(_,b)=>b<tall?75:55);return ribbonProfile(widths,heights,seg)}const SCAD_TEMPLATE=String.raw`/* [General Settings] */
@@ -5193,6 +5210,45 @@ document.getElementById('ov-copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(lk.value);msg.textContent='Link copied'}catch(e){lk.select();try{document.execCommand('copy');msg.textContent='Link copied'}catch(_){msg.textContent='Press and hold the link to copy it'}}
 });
 if(navigator.share){shb.hidden=false;shb.addEventListener('click',()=>navigator.share({title:name||'My Vågen stand',url:lk.value}).catch(()=>{}))}
+
+/* Ordering, first version: an order request by email.
+   ORDER_EMAIL is where requests go. Etsy or Shopify can replace the
+   email button later: everything they need is in order() below. */
+const ORDER_EMAIL='';
+const oo=document.getElementById('oo'),onm=document.getElementById('oo-name'),osum=document.getElementById('oo-sum'),omail=document.getElementById('oo-mail'),omsg=document.getElementById('oo-msg');
+const prop=k=>cfg.querySelector(`[data-prop="${k}"]`)?.value||'';
+const slug=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const order=()=>{
+  const u=new URL(link()),widths=(u.searchParams.get('w')||'').split(','),tall=Number(prop('tall')),colour=cfg.colourLabel||cfg.colourName||'',
+    pu=new URL(u);pu.searchParams.set('print','1');
+  return{name,widths,tall,colour,slots:widths.length,length:prop('length'),height:`${tall>0?75:55} mm`,
+    code:['V',widths.join('-'),'T'+tall,slug(colour)].filter(Boolean).join('-'),link:u.toString(),printLink:pu.toString(),scad:prop('scad')};
+};
+const lines=o=>[
+  ['Stand',o.name||'-'],['Slots',`${o.slots} (${o.widths.join(' / ')} mm)`],['Tall loops',String(o.tall)],['Colour',o.colour||'-'],
+  ['Size',`${parseInt(o.length)} × 100 × ${parseInt(o.height)} mm (L × D × H)`],['Design code',o.code]];
+const text=o=>["Hi IYOZ,","","I'd like to order this Vågen stand.","",...lines(o).map(([k,v])=>`${k}: ${v}`),"",
+  `Design link: ${o.link}`,`Print file: ${o.printLink}`,"","Ship to (name, address, country):","","Anything else:",""].join('\n');
+const fill=()=>{
+  const o=order();
+  osum.replaceChildren(...lines(o).map(([k,v])=>{const d=document.createElement('div'),t=document.createElement('dt'),x=document.createElement('dd');t.textContent=k;x.textContent=v;d.append(t,x);return d}));
+  omail.href=`mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(`Order request: Vågen ${o.code}`)}&body=${encodeURIComponent(text(o))}`;
+  return o;
+};
+document.getElementById('order-open').addEventListener('click',()=>{onm.value=name;omsg.textContent='';fill();oo.hidden=false;document.getElementById('oo-mail').focus()});
+document.getElementById('oo-x').addEventListener('click',()=>oo.hidden=true);
+oo.addEventListener('click',e=>{if(e.target===oo)oo.hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')oo.hidden=true});
+onm.addEventListener('input',()=>{name=clean(onm.value);nm.value=name;show();fill();omsg.textContent=''});
+document.getElementById('oo-copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(text(fill()));omsg.textContent='Order details copied'}catch(e){omsg.textContent='Copy failed. Use the email button instead.'}
+});
+/* The print file: the design link with ?print=1 shows a download button,
+   so the maker gets the exact .scad from the customer's design. */
+const pdl=document.getElementById('print-dl');
+if(new URLSearchParams(location.search).get('print')==='1'){pdl.hidden=false;pdl.addEventListener('click',()=>{
+  const o=order(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.scad],{type:'text/plain'}));a.download=`iyoz-vagen-${o.code}.scad`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+})}
 </script>
 </body>
 </html>
