@@ -5061,6 +5061,9 @@ depth = 100.0;
 $fn = 40;
 chamfer_size = 1.0; // Hardcoded 1mm 45-degree chamfer
 chamfer_fn = 24;
+// Largest slot-bottom radius (mm). Wider slots get a flat bottom between two
+// rounded corners, matching the 3D preview on the configurator page.
+max_bottom_radius = 15.0;
 
 all_widths = [slot_1_width, slot_2_width, slot_3_width, slot_4_width, slot_5_width, slot_6_width, slot_7_width, slot_8_width];
 
@@ -5090,6 +5093,19 @@ module half_ring(r, t, top=true) {
     }
 }
 
+// Bottom bend of a slot of width w, centred on x = 0 and resting on y = 0.
+// Up to 2 * rmax wide it is a plain half ring; wider slots keep corners of
+// radius rmax joined by a flat bottom.
+module bottom_bend(w, t, rmax) {
+    r = min(w / 2, rmax);
+    c = w / 2 - r;
+    difference() {
+        hull() for (s = [-1, 1]) translate([s * c, r + t]) circle(r + t);
+        hull() for (s = [-1, 1]) translate([s * c, r + t]) circle(r);
+        translate([-w / 2 - t - 0.1, r + t]) square([w + 2 * t + 0.2, r + t + 0.1]);
+    }
+}
+
 module corrugated_profile() {
     union() {
         // 1. Vertical Walls
@@ -5101,7 +5117,7 @@ module corrugated_profile() {
             
             bottom_bend_idx = floor((i - 1) / 2),
             bottom_r_out = (i == 0 || i == total_walls - 1) ? 0 : 
-                           (slot_widths[bottom_bend_idx] / 2) + thickness,
+                           min(slot_widths[bottom_bend_idx] / 2, max_bottom_radius) + thickness,
             
             y_start = (i == 0 || i == total_walls - 1) ? 0 : bottom_r_out - 0.1,
             y_end = h + 0.1
@@ -5126,13 +5142,11 @@ module corrugated_profile() {
         // 3. Bottom U-Bends
         for (k = [0 : num_slots - 1]) let(
             gap = slot_widths[k],
-            r_in = gap / 2,
-            r_out = r_in + thickness,
             x_left_wall = get_x(2*k + 1, slot_widths, top_gap, thickness),
-            x_center = x_left_wall + thickness + r_in
+            x_center = x_left_wall + thickness + gap / 2
         ) {
-            translate([x_center, r_out])
-                half_ring(r_out, thickness, top=false);
+            translate([x_center, 0])
+                bottom_bend(gap, thickness, max_bottom_radius);
         }
     }
 }
