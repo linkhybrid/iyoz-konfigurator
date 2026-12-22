@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Vågen configurator (test) | IYOZ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500&family=Work+Sans:wght@400&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <!-- Limits and starting values for the configurator. A share link (?w=…&tall=…&colour=…) overrides the start values. -->
+  <ori-configurator data-max-length="250" data-min-width="5" data-max-width="100" data-slots="5" data-tall="2" data-width="20" data-colour="#5d6a4f">
+    <div class="app">
+      <div class="stage">
+        <span class="brand">IYOZ</span>
+        <div class="sname" id="sname"></div>
+        <span class="tag">Vågen · configurator test</span>
+        <canvas data-ori-canvas role="img" aria-label="3D preview of your stand"></canvas>
+        <div class="hint">
+          <span>Drag to rotate</span>
+          <span aria-hidden="true">·</span>
+          <button type="button" data-toggle="boards" aria-pressed="false" data-label-on="Hide boards" data-label-off="Show boards" class="ori-link">Show boards</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="ptitle" id="ori-config-title">Make it yours</p>
+
+        <div class="chips" role="group" aria-label="Start from">
+          <button type="button" class="ori-chip" aria-pressed="true" data-preset='{"tall":2,"widths":[20,20,20,20,20]}'>Everyday</button>
+          <button type="button" class="ori-chip" aria-pressed="false" data-preset='{"tall":2,"widths":[12,12,12,12,12,12,12]}'>Thin boards</button>
+          <button type="button" class="ori-chip" aria-pressed="false" data-preset='{"tall":2,"widths":[40,30,20,12,12]}'>Mixed</button>
+          <button type="button" class="ori-chip" aria-pressed="false" data-preset='{"tall":2,"widths":[40,40,40]}'>Thick boards</button>
+        </div>
+
+        <div class="sec">
+          <div class="row" style="border:0;padding-top:0">
+            <label for="ori-same" class="cursor-pointer">Same width for every slot</label>
+            <button id="ori-same" type="button" role="switch" aria-checked="true" data-toggle="same" class="ori-switch"><span class="ori-switch__knob" aria-hidden="true"></span></button>
+          </div>
+
+          <div data-mode="same" class="ori-mode">
+            <div class="row" style="border:0">
+              <label for="ori-width">Slot width</label>
+              <output data-value="width" for="ori-width" class="tabular-nums">20 mm</output>
+            </div>
+            <input id="ori-width" type="range" min="5" max="100" step="1" value="20" data-input="width" class="w-full cursor-pointer [accent-color:var(--color-on-surface)]">
+            <div class="flex justify-between text-xs tabular-nums" style="opacity:.55" aria-hidden="true">
+              <span>5 mm</span>
+              <span data-value="width-max">32 mm</span>
+            </div>
+          </div>
+
+          <div data-mode="each" class="ori-mode" hidden>
+          <div class="srow" data-slot-row="0">
+            <label for="ori-slot-1">Slot 1</label>
+            <input id="ori-slot-1" type="range" min="5" max="100" step="1" value="20" data-input="slot-width" data-index="0" class="w-full cursor-pointer [accent-color:var(--color-on-surface)]">
+            <output for="ori-slot-1" data-slot-value class="text-end tabular-nums">20 mm</output>
+          </div>
+          <div class="srow" data-slot-row="1">
+            <label for="ori-slot-2">Slot 2</label>
+            <input id="ori-slot-2" type="range" min="5" max="100" step="1" value="20" data-input="slot-width" data-index="1" class="w-full cursor-pointer [accent-color:var(--color-on-surface)]">
+            <output for="ori-slot-2" data-slot-value class="text-end tabular-nums">20 mm</output>
+          </div>
+          <div class="srow" data-slot-row="2">
+            <label for="ori-slot-3">Slot 3</label>
+            <input id="ori-slot-3" type="range" min="5" max="100" step="1" value="20" data-input="slot-width" data-index="2" class="w-full cursor-pointer [accent-color:var(--color-on-surface)]">
+            <output for="ori-slot-3" data-slot-value class="text-end tabular-nums">20 mm</output>
+          </div>
+          <div class="srow" data-slot-row="3">
+            <label for="ori-slot-4">Slot 4</label>
+            <input id="ori-slot-4" type="range" min="5" max="100" step="1" value="20" data-input="slot-width" data-index="3" class="w-full cursor-pointer [accent-color:var(--color-on-surface)]">
+            <output for="ori-slot-4" data-slot-value class="text-end tabular-nums">20 mm</output>
+          </div>
+          <div class="srow" data-slot-row="4">
+            <label for="ori-slot-5">Slot 5</label>
+            <input id="ori-slot-5" type="range" min="5" max="100" step="1" value="20" data-input="slot-width" data-index="4" class="w-full cursor-pointer [accent-color:var(--color-on-surface)]">
+            <output for="ori-slot-5" data-slot-value class="text-end tabular-nums">20 mm</output>
+          </div>
+          <div class="srow" data-slot-row="5" hidden>
+            <label for="ori-slot-6">Slot 6</label>
+            <input id="ori-slot-6" type="range" min="5" max="100" step="1" value="20" data-input="slot-width" data-index="5" class="w-full cursor-pointer [accent-color:var(--color-on-surface)]">
+            <output for="ori-slot-6" data-slot-value class="text-end tabular-nums">20 mm</output>
+          </div>
+          <div class="srow" data-slot-row="6" hidden>
+            <label for="ori-slot-7">Slot 7</label>
+            <input id="ori-slot-7" type="range" min="5" max="100" step="1" value="20" data-input="slot-width" data-index="6" class="w-full cursor-pointer [accent-color:var(--color-on-surface)]">
+            <output for="ori-slot-7" data-slot-value class="text-end tabular-nums">20 mm</output>
+          </div>
+          <div class="srow" data-slot-row="7" hidden>
+            <label for="ori-slot-8">Slot 8</label>
+            <input id="ori-slot-8" type="range" min="5" max="100" step="1" value="20" data-input="slot-width" data-index="7" class="w-full cursor-pointer [accent-color:var(--color-on-surface)]">
+            <output for="ori-slot-8" data-slot-value class="text-end tabular-nums">20 mm</output>
+          </div>
+          </div>
+
+          <p class="fine">Not sure? Measure your board's thickness and add 5 mm.</p>
+        </div>
+
+        <div class="row">
+          <span>Slots</span>
+          <div class="flex items-center">
+            <button type="button" class="stp" data-step="slots" data-dir="-1" aria-label="Fewer slots">&minus;</button>
+            <output data-value="slots" aria-live="polite" class="w-8 text-center tabular-nums">5</output>
+            <button type="button" class="stp" data-step="slots" data-dir="1" aria-label="More slots">+</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <span>Tall loops</span>
+          <div class="flex items-center">
+            <button type="button" class="stp" data-step="tall" data-dir="-1" aria-label="Fewer tall loops">&minus;</button>
+            <output data-value="tall" aria-live="polite" class="w-8 text-center tabular-nums">2</output>
+            <button type="button" class="stp" data-step="tall" data-dir="1" aria-label="More tall loops">+</button>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="flex items-center justify-between">
+            <span id="ori-colour-label">Colour</span>
+            <span data-value="colour">Caramel latte</span>
+          </div>
+          <div role="radiogroup" aria-labelledby="ori-colour-label" class="sws">
+          <label class="relative cursor-pointer" title="Caramel latte">
+            <input type="radio" name="properties[Colour]" value="Caramel latte" data-hex="#B98B64" class="peer sr-only" checked>
+            <span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#B98B64" aria-hidden="true"></span>
+            <span class="sr-only">Caramel latte</span>
+          </label>
+          <label class="relative cursor-pointer" title="Matte Beige">
+            <input type="radio" name="properties[Colour]" value="Matte Beige" data-hex="#D2BFA0" class="peer sr-only">
+            <span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#D2BFA0" aria-hidden="true"></span>
+            <span class="sr-only">Matte Beige</span>
+          </label>
+          <label class="relative cursor-pointer" title="Yellow">
+            <input type="radio" name="properties[Colour]" value="Yellow" data-hex="#E8C02F" class="peer sr-only">
+            <span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#E8C02F" aria-hidden="true"></span>
+            <span class="sr-only">Yellow</span>
+          </label>
+          <label class="relative cursor-pointer" title="Scarlet Red">
+            <input type="radio" name="properties[Colour]" value="Scarlet Red" data-hex="#B3261E" class="peer sr-only">
+            <span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#B3261E" aria-hidden="true"></span>
+            <span class="sr-only">Scarlet Red</span>
+          </label>
+          <label class="relative cursor-pointer" title="Matte Forest Green">
+            <input type="radio" name="properties[Colour]" value="Matte Forest Green" data-hex="#35553F" class="peer sr-only">
+            <span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#35553F" aria-hidden="true"></span>
+            <span class="sr-only">Matte Forest Green</span>
+          </label>
+          <label class="relative cursor-pointer" title="Matte Ice Blue">
+            <input type="radio" name="properties[Colour]" value="Matte Ice Blue" data-hex="#A9CBE0" class="peer sr-only">
+            <span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#A9CBE0" aria-hidden="true"></span>
+            <span class="sr-only">Matte Ice Blue</span>
+          </label>
+          <label class="relative cursor-pointer" title="Chocolate Brown">
+            <input type="radio" name="properties[Colour]" value="Chocolate Brown" data-hex="#6B4430" class="peer sr-only">
+            <span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#6B4430" aria-hidden="true"></span>
+            <span class="sr-only">Chocolate Brown</span>
+          </label>
+          <label class="relative cursor-pointer" title="Matte Dark Brown">
+            <input type="radio" name="properties[Colour]" value="Matte Dark Brown" data-hex="#3E2A20" class="peer sr-only">
+            <span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#3E2A20" aria-hidden="true"></span>
+            <span class="sr-only">Matte Dark Brown</span>
+          </label>
+          <label class="relative cursor-pointer" title="Matte Black">
+            <input type="radio" name="properties[Colour]" value="Matte Black" data-hex="#2B2B2B" class="peer sr-only">
+            <span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#2B2B2B" aria-hidden="true"></span>
+            <span class="sr-only">Matte Black</span>
+          </label>
+          <label class="relative cursor-pointer" title="Matte White">
+            <input type="radio" name="properties[Colour]" value="Matte White" data-hex="#EDEBE6" class="peer sr-only">
+            <span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#EDEBE6" aria-hidden="true"></span>
+            <span class="sr-only">Matte White</span>
+          </label>
+          <label class="relative cursor-pointer" title="Silk White">
+            <input type="radio" name="properties[Colour]" value="Silk White" data-hex="#F7F3EA" class="peer sr-only">
+            <span class="sw peer-checked:outline-2 peer-checked:outline-offset-2 peer-checked:outline-on-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" style="background-color:#F7F3EA" aria-hidden="true"></span>
+            <span class="sr-only">Silk White</span>
+          </label>
+          </div>
+        </div>
+
+        <p data-summary data-template="Length __L__ mm · Depth __D__ mm · Height __H__ mm" class="sr-only"></p>
+        <p class="fine">Made to order. Up to 250 mm long. This is a test version: nothing can be ordered here.</p>
+        <div class="sharebar"><button type="button" class="btn" id="share-open">Share your stand</button></div>
+
+        <!-- Order details, kept up to date for a future order form. "scad" holds the OpenSCAD file for this stand. -->
+        <input type="hidden" data-prop="slots" value="5">
+        <input type="hidden" data-prop="tall" value="2">
+        <input type="hidden" data-prop="width" value="20 mm">
+        <input type="hidden" data-prop="length" value="190 mm">
+        <input type="hidden" data-prop="scad" value="">
+      </div>
+    </div>
+  </ori-configurator>
+
+  <div class="ov" id="ov" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="ov-t">
+      <button type="button" class="xbtn" id="ov-x" aria-label="Close">&times;</button>
+      <h2 id="ov-t">Share your stand</h2>
+      <label for="ov-name">Name your stand (optional)</label>
+      <input type="text" id="ov-name" maxlength="40" placeholder="e.g. Isak's stand" autocomplete="off">
+      <div class="lnk">
+        <input type="text" id="ov-link" readonly aria-label="Link to your stand">
+        <button type="button" class="btn" id="ov-copy">Copy link</button>
+      </div>
+      <p class="fine" id="ov-msg" role="status" style="min-height:1em"></p>
+      <button type="button" class="btn btn-outline" id="ov-share" hidden>Share&hellip;</button>
+    </div>
+  </div>
+</body>
+</html>
